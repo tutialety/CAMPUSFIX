@@ -19,4 +19,5 @@ export function transition(items,id,role,action,technician='') {
   return items.map(x=>x.id===id?{...x,status:next,technician:action==='assign'?technician.trim():x.technician,history:[...x.history,next]}:x);
 }
 export function save(storage,items){storage.setItem('campusfix',JSON.stringify(items));}
-export function load(storage){const data=JSON.parse(storage.getItem('campusfix')||'[]'); if(!Array.isArray(data)) throw Error('Almacenamiento inválido'); return data;}
+function requireList(data){if(!Array.isArray(data)) throw Error('Almacenamiento inválido'); return data;}
+export function load(storage){return requireList(JSON.parse(storage.getItem('campusfix')||'[]'));}
